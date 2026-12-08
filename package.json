@@ -1,14 +1,15 @@
 {
+  "type": "module",
   "scripts": {
     "dev": "wrangler dev src/index.ts",
     "deploy": "wrangler deploy --minify src/index.ts"
   },
   "dependencies": {
-    "hono": "^4.6.15",
-    "node-html-parser": "^7.0.1"
+    "hono": "^5.0.0",
+    "node-html-parser": "^9.0.16"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^4.20230914.0",
-    "wrangler": "^4.13.2"
+    "@cloudflare/workers-types": "^5.20261207.1",
+    "wrangler": "^4.171.1"
   }
 }
