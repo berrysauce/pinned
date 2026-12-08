@@ -24,12 +24,20 @@ app.use(
   })
 );
 
-// Enable 5 minute caching for all routes in production
+// Enable edge caching
 app.use("*", async (c, next) => {
   if (!c.env.dev) {
     return cache({
       cacheName: "gh-request-cache",
-      cacheControl: "max-age=300",
+      // browser: 10m (600s); cf-edge: 4h (14400s)
+      cacheControl: "public, max-age=600, s-maxage=14400",
+      keyGenerator: (c) => {
+        const url = new URL(c.req.url);
+        // only allow ?pretty to affect cache key
+        const pretty = url.searchParams.has("pretty") ? "?pretty" : "";
+        // normalize pathname to lowercase to avoid cache duplication
+        return `${url.origin}${url.pathname.toLowerCase()}${pretty}`;
+      },
     })(c, next);
   }
   return next();
