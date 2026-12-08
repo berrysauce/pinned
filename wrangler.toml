@@ -1,6 +1,6 @@
 name = "berrysauce-pinned"
 main = "src/index.ts"
-compatibility_date = 2026-12-08
+compatibility_date = "2026-12-08"
 # compatibility_flags = []
 
 [placement]
