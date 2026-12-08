@@ -40,10 +40,9 @@ If Pinned runs into an error, it will return a response with a response code oth
 
 Pinned is a free public API provided on a best-effort basis. To keep it fast and available for everyone, please adhere to the following rules:
 
-- **No Cache-Busting:** Do not append random query parameters (e.g., `?t=...`) or send `Cache-Control: no-cache` headers to bypass the CDN cache. Responses are cached at the edge and update automatically.
-- **Cache Locally:** Where possible, cache responses on your client or server instead of fetching on every single page load.
-- **No Automated Scraping or Abuse:** This API is intended for personal websites, portfolios, and legitimate apps—not bulk scraping or high-frequency polling.
-- **Rate Limiting:** Excessive traffic, cache-busting, or abusive patterns may be rate-limited or blocked without prior notice to protect service stability.
+1. **No Cache-Busting:** Do not append random query parameters (e.g., `?t=...`) or send `Cache-Control: no-cache` headers to bypass the CDN cache. Responses are cached at the edge and update automatically.
+2. **Cache Locally:** Where possible, cache responses on your client or server instead of fetching on every single page load.
+3. **No Automated Scraping or Abuse:** This API is intended for personal websites, portfolios, and legitimate apps, not bulk scraping or high-frequency polling.
 
 > [!WARNING]  
 > Usernames, origins/websites, or IPs generating excessive traffic, cache-busting, or abusive request patterns will be rate-limited or permanently blocked without prior notice to protect service stability.
